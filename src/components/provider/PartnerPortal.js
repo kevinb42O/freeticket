@@ -75,28 +75,85 @@ function Metrics({ items }) {
 }
 
 function ActivityChart({ groups, days, linked }) {
+  const [active, setActive] = useState(null);
+  const plotRef = useRef(null);
   const max = Math.max(4, Math.ceil(Math.max(...groups.flatMap(({ claims, pickups }) => [claims, pickups])) / 4) * 4);
   const ticks = Array.from({ length: 5 }, (_, index) => max - index * max / 4);
   const hasData = groups.some(({ claims, pickups }) => claims || pickups);
+  const detail = groups.find(({ range }) => range === active?.range);
+  const tooltipOpen = Boolean(hasData && detail);
+
+  useEffect(() => {
+    if (!tooltipOpen) return;
+    function dismiss(event) {
+      if (event.key === 'Escape') setActive(null);
+    }
+    window.addEventListener('keydown', dismiss);
+    return () => window.removeEventListener('keydown', dismiss);
+  }, [tooltipOpen]);
+
+  function showAtGroup(event, range, toggle = false) {
+    const plot = plotRef.current.getBoundingClientRect();
+    const group = event.currentTarget.getBoundingClientRect();
+    const x = group.left + group.width / 2 - plot.left;
+    setActive((current) => toggle && current?.range === range && current.source === 'click'
+      ? null
+      : { range, x, y: 0, right: x > plot.width / 2, source: toggle ? 'click' : 'focus' });
+  }
+
+  function showAtPointer(event, range) {
+    if (event.pointerType !== 'mouse') return;
+    const plot = plotRef.current.getBoundingClientRect();
+    const x = event.clientX - plot.left;
+    setActive({ range, x, y: event.clientY - plot.top, right: x > plot.width / 2, source: 'hover' });
+  }
+
   return (
     <section className={styles.panel}>
       <PanelHeader title="Ticketactiviteit" description={`Laatste ${days} dagen · ${days <= 7 ? 'per dag' : 'gegroepeerd per periode'}`}>
         {linked && <More href={ANALYTICS}>Bekijk analytics</More>}
       </PanelHeader>
       {hasData ? (
-        <div className={styles.chart} role="img" aria-label={groups.map(({ range, claims, pickups }) => `${range}: ${claims} gereserveerd, ${pickups} opgehaald`).join('. ')}>
-          <div className={styles.axis}>{ticks.map((tick) => <span key={tick}>{tick}</span>)}</div>
-          <div className={styles.plot}>
-            <div className={styles.gridlines}>{ticks.map((tick) => <span key={tick} />)}</div>
+        <div className={styles.chart} role="group" aria-label="Ticketactiviteit per periode">
+          <div className={styles.axis} aria-hidden="true">{ticks.map((tick) => <span key={tick}>{tick}</span>)}</div>
+          <div className={styles.plot} ref={plotRef} onPointerLeave={() => {
+            setActive((current) => current?.source === 'hover' ? null : current);
+          }}>
+            <div className={styles.gridlines} aria-hidden="true">{ticks.map((tick) => <span key={tick} />)}</div>
             {groups.map(({ label, range, claims, pickups }, index) => (
-              <div className={styles.barGroup} key={label} title={`${range}: ${claims} gereserveerd, ${pickups} opgehaald`}>
-                <div className={styles.bars}>
+              <button
+                type="button"
+                className={styles.barGroup}
+                key={range}
+                aria-label={`${range}: ${claims} gereserveerd, ${pickups} opgehaald`}
+                data-highlighted={detail?.range === range || undefined}
+                onPointerEnter={(event) => showAtPointer(event, range)}
+                onPointerMove={(event) => showAtPointer(event, range)}
+                onFocus={(event) => showAtGroup(event, range)}
+                onBlur={() => setActive((current) => current?.range === range ? null : current)}
+                onClick={(event) => showAtGroup(event, range, true)}
+              >
+                <span className={styles.bars} aria-hidden="true">
                   <span style={{ height: `${claims / max * 100}%` }} />
                   <span style={{ height: `${pickups / max * 100}%` }} />
-                </div>
-                <span className={index % 2 ? styles.alternateTick : undefined}>{label}</span>
-              </div>
+                </span>
+                <span className={index % 2 ? styles.alternateTick : undefined} aria-hidden="true">{label}</span>
+              </button>
             ))}
+            {tooltipOpen && (
+              <div
+                className={styles.chartTooltip}
+                aria-hidden="true"
+                data-side={active.right ? 'left' : 'right'}
+                style={{ '--tooltip-x': `${active.x}px`, '--tooltip-y': `${active.y}px` }}
+              >
+                <strong>{detail.range}</strong>
+                <dl>
+                  <div><dt>Gereserveerd</dt><dd>{detail.claims}</dd></div>
+                  <div><dt>Opgehaald</dt><dd>{detail.pickups}</dd></div>
+                </dl>
+              </div>
+            )}
           </div>
         </div>
       ) : <Empty>Er zijn geen reservaties of bevestigde afhalingen voor deze selectie.</Empty>}
