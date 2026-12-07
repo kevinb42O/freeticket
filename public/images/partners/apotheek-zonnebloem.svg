@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" role="img" aria-label="Apotheek Zonnebloem">
+  <rect width="320" height="90" rx="8" fill="#e7f0e9"/>
+  <path d="M43 18v17M43 55v17M18 45h17M51 45h17" stroke="#2f755b" stroke-linecap="round" stroke-width="9"/>
+  <circle cx="43" cy="45" r="8" fill="#f5b940"/>
+  <text x="84" y="39" fill="#2f755b" font-family="Arial,sans-serif" font-size="13" font-weight="800" letter-spacing="2">APOTHEEK</text>
+  <text x="84" y="64" fill="#204d42" font-family="Georgia,serif" font-size="27" font-style="italic" font-weight="700">Zonnebloem</text>
+</svg>

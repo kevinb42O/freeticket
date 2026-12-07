@@ -1,0 +1,148 @@
+// FreeTicket Oostende — Database Schema
+// Using SQLite for zero-config pilot deployment
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./freeticket.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ─── PROVIDER (De Zelfstandige) ──────────────────────────
+model Provider {
+  id            String    @id @default(uuid())
+  businessName  String
+  email         String    @unique
+  phone         String?
+  address       String
+  city          String    @default("Oostende")
+  postalCode    String    @default("8400")
+  logoUrl       String?
+  businessHours String?
+  isVerified    Boolean   @default(false)
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  magicToken    String?
+  magicTokenExp DateTime?
+
+  listings Listing[]
+}
+
+// ─── CONSUMER (De Consument) ─────────────────────────────
+model Consumer {
+  id             String    @id @default(uuid())
+  phoneNumber    String    @unique
+  displayName    String?
+  phoneVerified  Boolean   @default(false)
+  verifiedAt     DateTime?
+  status         String    @default("active") // active | suspended | banned
+  suspendedUntil DateTime?
+  verifyCode     String?
+  verifyCodeExp  DateTime?
+  createdAt      DateTime  @default(now())
+
+  claims       Claim[]
+  abuseReports AbuseReport[] @relation("Reporter")
+  abuseTargets AbuseReport[] @relation("Reported")
+}
+
+// ─── LISTING (Event Ticket Listing) ──────────────────────
+model Listing {
+  id                String   @id @default(uuid())
+  providerId        String
+  eventTitle        String
+  eventDescription  String?
+  venueName         String
+  venueAddress      String?
+  category          String   // sport | music | theater | kids | other
+  eventDate         String   // YYYY-MM-DD
+  eventTime         String   // HH:MM
+  distributionType  String   // digital | physical
+  pickupAddress     String?
+  pickupHours       String?
+  pickupInstructions String?
+  status            String   @default("active") // draft | active | expired | cancelled
+  publishedAt       DateTime?
+  createdAt         DateTime @default(now())
+
+  provider     Provider      @relation(fields: [providerId], references: [id])
+  tickets      Ticket[]
+  abuseReports AbuseReport[]
+}
+
+// ─── TICKET (Individual Ticket) ──────────────────────────
+model Ticket {
+  id              String   @id @default(uuid())
+  listingId       String
+  ticketCode      String   @unique
+  originalFileUrl String?
+  brandedFileUrl  String?
+  status          String   @default("available") // available | claimed | used | cancelled
+  createdAt       DateTime @default(now())
+
+  listing Listing @relation(fields: [listingId], references: [id])
+  claim   Claim?
+}
+
+// ─── CLAIM (Ticket Claim Record) ─────────────────────────
+model Claim {
+  id                String   @id @default(uuid())
+  consumerId        String
+  ticketId          String   @unique
+  claimedAt         DateTime @default(now())
+  eedverklaringText String
+  ipAddress         String?
+  deliveryType      String   // digital | physical
+  status            String   @default("active") // active | picked_up | expired | cancelled | refunded
+
+  consumer Consumer @relation(fields: [consumerId], references: [id])
+  ticket   Ticket   @relation(fields: [ticketId], references: [id])
+  voucher  Voucher?
+}
+
+// ─── VOUCHER (Physical Pickup Voucher) ───────────────────
+model Voucher {
+  id          String    @id @default(uuid())
+  claimId     String    @unique
+  voucherCode String    @unique
+  expiresAt   DateTime
+  pickedUpAt  DateTime?
+  status      String    @default("active") // active | picked_up | expired
+
+  claim Claim @relation(fields: [claimId], references: [id])
+}
+
+// ─── ABUSE REPORT ────────────────────────────────────────
+model AbuseReport {
+  id             String   @id @default(uuid())
+  reporterId     String
+  reportedUserId String?
+  listingId      String?
+  reason         String
+  status         String   @default("pending") // pending | reviewed | dismissed | actioned
+  reviewedBy     String?
+  createdAt      DateTime @default(now())
+
+  reporter     Consumer @relation("Reporter", fields: [reporterId], references: [id])
+  reportedUser Consumer? @relation("Reported", fields: [reportedUserId], references: [id])
+  listing      Listing?  @relation(fields: [listingId], references: [id])
+}
+
+// ─── ADMIN ACTION (Audit Log) ────────────────────────────
+model AdminAction {
+  id               String   @id @default(uuid())
+  adminId          String   @default("system")
+  targetConsumerId String?
+  targetListingId  String?
+  actionType       String   // warning | suspend_7d | suspend_30d | ban | unban | quota_credit | listing_removed
+  reason           String
+  createdAt        DateTime @default(now())
+}
+
+// ─── SYSTEM CONFIG ───────────────────────────────────────
+model SystemConfig {
+  key   String @id
+  value String
+}

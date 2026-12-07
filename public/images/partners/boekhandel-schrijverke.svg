@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" role="img" aria-label="Boekhandel 't Schrijverke">
+  <rect width="320" height="90" rx="8" fill="#e7e3d7"/>
+  <path d="M25 23c12-5 23-3 31 3v39c-9-5-20-6-31-2Zm31 3c9-6 20-8 31-3v40c-11-4-22-3-31 2Z" fill="none" stroke="#405e70" stroke-linejoin="round" stroke-width="3"/>
+  <text x="105" y="41" fill="#405e70" font-family="Georgia,serif" font-size="17" font-weight="700">BOEKHANDEL</text>
+  <text x="103" y="65" fill="#2c393f" font-family="Georgia,serif" font-size="25" font-style="italic">'t Schrijverke</text>
+</svg>

@@ -1,0 +1,139 @@
+.page {
+  --editorial-title-width: 13.5ch;
+  --editorial-title-size: clamp(3rem, 6.1vw, 5.5rem);
+  --editorial-title-size-mobile: clamp(2.5rem, 9.5vw, 4.5rem);
+  --editorial-image-fade: 80%;
+  color: #182226;
+}
+
+.mission {
+  padding-block: clamp(3.5rem, 6.5vw, 6.5rem) clamp(4rem, 8vw, 7.5rem);
+  background: var(--home-route-coral);
+}
+
+.sectionGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(2rem, 7.5vw, 7rem);
+}
+
+.sectionGrid h2,
+.cta h2,
+.values h3,
+.missionCopy p:first-child {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.sectionGrid h2 {
+  max-width: 16ch;
+  font-size: clamp(2.5rem, 4.3vw, 4.5rem);
+  text-wrap: balance;
+}
+
+.missionCopy {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 55ch;
+  line-height: 1.65;
+}
+
+.missionCopy p:first-child {
+  font-size: clamp(1.55rem, 2.7vw, 2.35rem);
+  line-height: 1.16;
+}
+
+.paper {
+  background: var(--home-partner-paper);
+}
+
+.principles {
+  padding-block: clamp(4rem, 8vw, 7.5rem);
+}
+
+.principles h2 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+}
+
+.values {
+  list-style: none;
+  border-top: 1px solid rgb(24 34 38 / 0.2);
+}
+
+.values li {
+  padding-block: clamp(1.2rem, 2vw, 1.75rem);
+  border-bottom: 1px solid rgb(24 34 38 / 0.2);
+}
+
+.values h3 {
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+}
+
+.values p {
+  max-width: 55ch;
+  margin-top: 0.45rem;
+  line-height: 1.6;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2.5rem;
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  border-top: 1px solid rgb(24 34 38 / 0.2);
+}
+
+.cta h2 {
+  max-width: 19ch;
+  font-size: clamp(2rem, 3.65vw, 3.65rem);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.partnerLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  color: #182226;
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.partnerLink:hover {
+  color: #a33320;
+}
+
+.cta a:focus-visible {
+  outline: 2px solid #182226;
+  outline-offset: 4px;
+}
+
+@media (max-width: 850px) {
+  .sectionGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta a {
+    transition: none;
+  }
+
+  .cta a:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" role="img" aria-label="Bakkerij Peeters">
+  <rect width="320" height="90" rx="8" fill="#f3eee3"/>
+  <circle cx="45" cy="45" r="27" fill="none" stroke="#a54a32" stroke-width="3"/>
+  <path d="M31 49c7-21 19-22 28-3-4 9-21 10-28 3Z" fill="#a54a32"/>
+  <path d="m39 37 3 8m7-10 2 8" stroke="#f3eee3" stroke-linecap="round" stroke-width="2"/>
+  <text x="86" y="42" fill="#303234" font-family="Georgia,serif" font-size="28" font-weight="700">PEETERS</text>
+  <text x="88" y="63" fill="#a54a32" font-family="Arial,sans-serif" font-size="10" font-weight="800" letter-spacing="3">BAKKERIJ • OOSTENDE</text>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" role="img" aria-label="Lokale partner">
+  <rect width="320" height="90" rx="8" fill="#e6ece8"/>
+  <path d="M31 23h28v44H31zM25 30h40M37 23v-8h16v8" fill="none" stroke="#31545a" stroke-linejoin="round" stroke-width="3"/>
+  <text x="84" y="42" fill="#31545a" font-family="Georgia,serif" font-size="25" font-weight="700">LOKALE PARTNER</text>
+  <text x="86" y="63" fill="#cc5a40" font-family="Arial,sans-serif" font-size="10" font-weight="800" letter-spacing="3">OOSTENDE</text>
+</svg>

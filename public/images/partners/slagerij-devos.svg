@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" role="img" aria-label="Slagerij Devos">
+  <rect width="320" height="90" rx="8" fill="#24282a"/>
+  <path d="M26 23h32v44H26z" fill="none" stroke="#d9b46c" stroke-width="2"/>
+  <path d="M34 56 51 35m-14 0 14 21" stroke="#d9b46c" stroke-linecap="round" stroke-width="3"/>
+  <text x="77" y="43" fill="#f4ead6" font-family="Georgia,serif" font-size="31" font-weight="700">DEVOS</text>
+  <text x="79" y="63" fill="#d9b46c" font-family="Arial,sans-serif" font-size="10" font-weight="800" letter-spacing="4">SLAGERIJ</text>
+</svg>

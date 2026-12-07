@@ -1,0 +1,87 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--home-cream);
+}
+
+.heroMedia {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 28%;
+}
+
+.heroMedia img {
+  object-fit: cover;
+  object-position: var(--editorial-image-position, center 46%);
+}
+
+.heroMedia::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background:
+    linear-gradient(90deg, var(--home-night), rgb(16 25 29 / 0.94) 12%, rgb(16 25 29 / 0.28) var(--editorial-image-fade, 62%)),
+    linear-gradient(0deg, var(--home-night), transparent 55%);
+}
+
+.heroInner {
+  padding-block: clamp(9.5rem, 12vw, 11rem) clamp(3.75rem, 6vw, 5rem);
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 0.99;
+  letter-spacing: -0.025em;
+  max-width: var(--editorial-title-width, 13ch);
+  font-size: var(--editorial-title-size, clamp(3.35rem, 6.7vw, 6rem));
+}
+
+.hero h1 em {
+  display: block;
+  color: var(--home-coral-bright);
+}
+
+.hero p {
+  max-width: 36ch;
+  margin-block: 1.5rem;
+  color: var(--home-cream);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.65;
+}
+
+.hero a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  .heroMedia {
+    inset: 0;
+  }
+
+  .heroMedia::after {
+    background:
+      linear-gradient(0deg, var(--home-night) 3%, rgb(16 25 29 / 0.91) 33%, rgb(16 25 29 / 0.2) 85%),
+      linear-gradient(90deg, rgb(16 25 29 / 0.75), transparent 95%);
+  }
+
+  .heroInner {
+    padding-block: calc(var(--nav-height) + 6.25rem) 2.5rem;
+  }
+
+  .hero h1 {
+    font-size: var(--editorial-title-size-mobile, clamp(2.95rem, 10.4vw, 4.5rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero a {
+    transition: none;
+  }
+
+  .hero a:hover {
+    transform: none;
+  }
+}

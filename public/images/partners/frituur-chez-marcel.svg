@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 90" role="img" aria-label="Frituur Chez Marcel">
+  <rect width="320" height="90" rx="8" fill="#f6c944"/>
+  <path d="M28 24h34l-4 39H32z" fill="#183136"/>
+  <path d="M32 20c7-10 14 9 20 0 4-7 8 2 10 6" fill="none" stroke="#183136" stroke-linecap="round" stroke-width="5"/>
+  <text x="78" y="39" fill="#183136" font-family="Georgia,serif" font-size="22" font-style="italic" font-weight="700">Frituur</text>
+  <text x="78" y="64" fill="#183136" font-family="Arial,sans-serif" font-size="20" font-weight="800" letter-spacing="1">CHEZ MARCEL</text>
+</svg>
