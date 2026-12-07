@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Check, CheckCircle2, ImagePlus, Info, Smartphone, Store, Trash2, UploadCloud } from 'lucide-react';
-import { CATEGORIES } from '@/lib/utils';
+import { CATEGORIES, getOostendeDate } from '@/lib/utils';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { addMockProviderListing } from '@/lib/auth/mockProvider';
 
@@ -19,8 +19,8 @@ export default function NewListingWizard() {
   const router = useRouter();
   const { session } = useAuth();
   const [currentStep, setCurrentStep] = useState(0);
-  const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [published, setPublished] = useState(null);
+  const [publishError, setPublishError] = useState('');
 
   const [form, setForm] = useState({
     eventTitle: '',
@@ -56,22 +56,23 @@ export default function NewListingWizard() {
 
   const canProceed = () => {
     switch (currentStep) {
-      case 0: return form.eventTitle && form.venueName && form.category && form.eventDate && form.eventTime;
+      case 0: return form.eventTitle.trim() && form.venueName.trim() && form.category && form.eventDate >= getOostendeDate() && form.eventTime;
       case 1: return form.ticketCount >= 1 && form.ticketCount <= 20;
       case 2: return form.distributionType;
       default: return true;
     }
   };
 
-  const handleSubmit = async () => {
-    setSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 800));
-    addMockProviderListing(form);
-    setSuccess(true);
-    setSubmitting(false);
+  const handleSubmit = () => {
+    setPublishError('');
+    try {
+      setPublished(addMockProviderListing(form));
+    } catch (error) {
+      setPublishError(error.message);
+    }
   };
 
-  if (success) {
+  if (published) {
     return (
       <div className="portal-page listing-success-page">
         <div className="portal-success fade-in">
@@ -79,18 +80,18 @@ export default function NewListingWizard() {
           <span className="portal-eyebrow">Publicatie geslaagd</span>
           <h2 className="success-title">Tickets gepubliceerd!</h2>
           <p className="success-desc">
-            Uw {form.ticketCount} tickets voor &ldquo;{form.eventTitle}&rdquo; zijn nu beschikbaar op FreeTicket.
+            Uw {form.ticketCount} tickets voor &ldquo;{form.eventTitle}&rdquo; staan nu klaar in uw demo-aanbod.
           </p>
           <div className="portal-success-actions">
-            <button onClick={() => router.push('/provider/dashboard')} className="btn btn-secondary">
-              Naar Dashboard
+            <button onClick={() => router.push(`/provider/mijn-listings?aanbod=${encodeURIComponent(published.id)}`)} className="btn btn-secondary">
+              Bekijk aanbod
             </button>
-            <button onClick={() => { setSuccess(false); setCurrentStep(0); setForm({
-              eventTitle: '', eventDescription: '', venueName: '', venueAddress: '',
+            <button onClick={() => { setPublished(null); setCurrentStep(0); setForm({
+              eventTitle: '', eventDescription: '', venueName: '', venueAddress: '', imageUrl: '',
               category: 'sport', eventDate: '', eventTime: '', ticketCount: 2,
               distributionType: 'digital', pickupAddress: '', pickupHours: '', pickupInstructions: '',
             }); }} className="btn btn-primary">
-              Nog een listing maken
+              Meer tickets aanbieden
             </button>
           </div>
         </div>
@@ -101,7 +102,7 @@ export default function NewListingWizard() {
   return (
     <div className="portal-page new-listing-page">
       <div className="portal-container wizard-container">
-      <header className="portal-header"><div><span className="portal-eyebrow">Nieuwe listing</span><h1>Tickets aanbieden</h1><p>Stel beschikbare plaatsen in vier stappen open voor Oostende.</p></div></header>
+      <header className="portal-header"><div><h1>Tickets aanbieden</h1><p>Stel beschikbare plaatsen in vier stappen open voor Oostende.</p></div></header>
 
       {/* Wizard Progress */}
       <div className="wizard-progress">
@@ -153,11 +154,11 @@ export default function NewListingWizard() {
             <div className="form-row">
               <div className="form-group">
                 <label className="form-label">Datum <span className="required">*</span></label>
-                <input type="date" className="form-input" value={form.eventDate} onChange={e => updateForm('eventDate', e.target.value)} />
+                <input type="date" className="form-input" aria-label="Datum evenement" min={getOostendeDate()} value={form.eventDate} onChange={e => updateForm('eventDate', e.target.value)} />
               </div>
               <div className="form-group">
                 <label className="form-label">Starttijd <span className="required">*</span></label>
-                <input type="time" className="form-input" value={form.eventTime} onChange={e => updateForm('eventTime', e.target.value)} />
+                <input type="time" className="form-input" aria-label="Starttijd evenement" value={form.eventTime} onChange={e => updateForm('eventTime', e.target.value)} />
               </div>
             </div>
             <div className="form-group">
@@ -209,6 +210,7 @@ export default function NewListingWizard() {
               <div className="ticket-count-control">
                 <button
                   className="btn btn-secondary btn-icon"
+                  aria-label="Eén ticket minder"
                   onClick={() => updateForm('ticketCount', Math.max(1, form.ticketCount - 1))}
                   disabled={form.ticketCount <= 1}
                 >−</button>
@@ -217,6 +219,7 @@ export default function NewListingWizard() {
                 </span>
                 <button
                   className="btn btn-secondary btn-icon"
+                  aria-label="Eén ticket meer"
                   onClick={() => updateForm('ticketCount', Math.min(20, form.ticketCount + 1))}
                   disabled={form.ticketCount >= 20}
                 >+</button>
@@ -237,31 +240,26 @@ export default function NewListingWizard() {
           <>
             <h3 className="wizard-step-title">Hoe wilt u de tickets verdelen?</h3>
             <div className="distribution-choice">
-              <div
+              <button
+                type="button"
                 className={`distribution-option ${form.distributionType === 'digital' ? 'selected' : ''}`}
+                aria-pressed={form.distributionType === 'digital'}
                 onClick={() => updateForm('distributionType', 'digital')}
               >
-                <div className="distribution-option-icon"><Smartphone size={24} /></div>
-                <div className="distribution-option-title">Digitaal Afhalen</div>
-                <div className="distribution-option-desc">
-                  Het ticket wordt direct digitaal geleverd na de solidariteitsverklaring.
-                </div>
-              </div>
-              <div
+                <span className="distribution-option-icon"><Smartphone size={24} aria-hidden="true" /></span>
+                <span className="distribution-option-title">Digitaal ticket</span>
+                <span className="distribution-option-desc">De bezoeker ontvangt het ticket digitaal.</span>
+              </button>
+              <button
+                type="button"
                 className={`distribution-option ${form.distributionType === 'physical' ? 'selected' : ''}`}
+                aria-pressed={form.distributionType === 'physical'}
                 onClick={() => updateForm('distributionType', 'physical')}
               >
-                <div className="distribution-option-icon"><Store size={24} /></div>
-                <div className="distribution-option-title">Fysiek Ophalen</div>
-                <div className="distribution-option-desc">
-                  De consument haalt het ticket op in uw zaak binnen 24 uur.
-                </div>
-                <ul className="distribution-option-benefits">
-                  <li><Check size={14} /> Genereert voetverkeer</li>
-                  <li><Check size={14} /> Persoonlijk contact</li>
-                  <li><Check size={14} /> Extra zichtbaarheid</li>
-                </ul>
-              </div>
+                <span className="distribution-option-icon"><Store size={24} aria-hidden="true" /></span>
+                <span className="distribution-option-title">Fysiek ophalen</span>
+                <span className="distribution-option-desc">De bezoeker haalt het ticket binnen 24 uur op in uw zaak.</span>
+              </button>
             </div>
 
             {form.distributionType === 'physical' && (
@@ -342,6 +340,7 @@ export default function NewListingWizard() {
         )}
 
         {/* Navigation Buttons */}
+        {publishError && <p className="auth-error" role="alert">{publishError}</p>}
         <div className="wizard-actions">
           <button
             className="btn btn-secondary"
@@ -362,9 +361,8 @@ export default function NewListingWizard() {
             <button
               className="btn btn-success btn-lg"
               onClick={handleSubmit}
-              disabled={submitting}
             >
-              {submitting ? 'Publiceren...' : 'Tickets publiceren'}
+              Tickets publiceren
             </button>
           )}
         </div>

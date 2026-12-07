@@ -3638,7 +3638,7 @@ body:has(.portal-page) .navbar .btn-secondary { color: #263239; background: tran
 .portal-success-actions .btn-primary { color: #fff; background: #526f80; box-shadow: none; }
 
 @media (max-width: 768px) {
-  body:has(.portal-page) .navbar-mobile-toggle { color: #202a30; }
+  body:has(.portal-page) .navbar-mobile-toggle { color: #f8f4eb; }
   .portal-page { padding-top: calc(var(--nav-height) + 2.5rem); }
   .portal-header { align-items: flex-start; flex-direction: column; gap: 1.5rem; }
   .portal-header .portal-button { width: 100%; }
@@ -6301,7 +6301,7 @@ body:has(.consumer-page) .navbar-partner-link:hover {
     font-weight: 400;
     letter-spacing: 0;
   }
-  .navbar-mobile-menu a::after { color: #ff6b4d; content: '->'; font-family: var(--font-sans); font-size: 0.9rem; }
+  .navbar-mobile-menu a::after { color: #ff6b4d; content: '->' / ''; font-family: var(--font-sans); font-size: 0.9rem; }
   .navbar-mobile-menu button { justify-content: flex-start; gap: 0.55rem; font-family: var(--font-sans); font-size: 0.86rem; font-weight: 750; }
   .navbar-mobile-menu button::after { display: none; }
   .navbar-mobile-menu .navbar-mobile-signout { width: fit-content; min-height: 38px !important; margin-top: 0.65rem; padding: 0.35rem 0; color: #ff6b4d; background: transparent; border: 0; border-radius: 0; font-family: var(--font-sans) !important; font-size: 0.68rem !important; letter-spacing: 0.1em; text-transform: uppercase; }
@@ -7018,3 +7018,7 @@ body:has(.consumer-page) .navbar-partner-link:hover {
   .home-event-search-ghost em { min-width: 0; overflow-wrap: anywhere; }
   .home-page .home-how h2 { max-width: min(8ch, 100%); }
 }
+
+.new-listing-page button.distribution-option { font-family: inherit; }
+.new-listing-page button.distribution-option > span { display: block; }
+.new-listing-page button.distribution-option:focus-visible { outline: 2px solid var(--portal-accent); outline-offset: 3px; }

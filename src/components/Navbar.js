@@ -69,9 +69,14 @@ export default function Navbar() {
           )}
           {isProvider && (
             <>
-              <li><Link href="/provider/dashboard" className={pathname === '/provider/dashboard' ? 'active' : ''}>Dashboard</Link></li>
-              <li><Link href="/provider/mijn-listings" className={pathname?.startsWith('/provider/mijn-listings') ? 'active' : ''}>Mijn Listings</Link></li>
-              <li><Link href="/provider/nieuw-ticket" className={pathname === '/provider/nieuw-ticket' ? 'active' : ''}>Nieuw Ticket</Link></li>
+              {[
+                ['/provider/dashboard', 'Overzicht'],
+                ['/provider/mijn-listings', 'Aanbod'],
+                ['/provider/afhalingen', 'Afhalingen'],
+                ['/provider/analytics', 'Analytics'],
+              ].map(([href, label]) => (
+                <li key={href}><Link href={href} className={pathname === href ? 'active' : ''} aria-current={pathname === href ? 'page' : undefined}>{label}</Link></li>
+              ))}
             </>
           )}
           {isAdmin && (
@@ -142,9 +147,11 @@ export default function Navbar() {
               <>
                 <div className="navbar-mobile-routes">
                   <Link href="/" onClick={() => setMobileOpen(false)}>Home</Link>
-                  <Link href="/provider/dashboard" onClick={() => setMobileOpen(false)}>Dashboard</Link>
-                  <Link href="/provider/mijn-listings" onClick={() => setMobileOpen(false)}>Mijn listings</Link>
-                  <Link href="/provider/nieuw-ticket" onClick={() => setMobileOpen(false)}>Nieuw ticket</Link>
+                  <Link href="/provider/dashboard" onClick={() => setMobileOpen(false)}>Overzicht</Link>
+                  <Link href="/provider/mijn-listings" onClick={() => setMobileOpen(false)}>Aanbod</Link>
+                  <Link href="/provider/afhalingen" onClick={() => setMobileOpen(false)}>Afhalingen</Link>
+                  <Link href="/provider/analytics" onClick={() => setMobileOpen(false)}>Analytics</Link>
+                  <Link href="/provider/nieuw-ticket" onClick={() => setMobileOpen(false)}>Tickets aanbieden</Link>
                 </div>
                 <div className="navbar-mobile-actions">
                   {isProviderUser && <button type="button" className="navbar-mobile-signout" onClick={signOutFromMobileMenu}><LogOut size={17} /> Uitloggen</button>}
