@@ -1,5 +1,7 @@
 import Navbar from '@/components/Navbar';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata = {
   title: 'Admin — FreeTicket Oostende',
 };
