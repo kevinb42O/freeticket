@@ -169,7 +169,7 @@ export default function PrivacyPage() {
             </p>
             <ul>
               <li><strong>Accountgegevens consument:</strong> Bewaard zolang het account actief is. Bij verzoek tot accountverwijdering worden alle identificeerbare gegevens binnen 30 dagen definitief gewist of geanonimiseerd.</li>
-              <li><strong>Claim- en Voucherinformatie:</strong> 12 maanden na afloop van het evenement, waarna de gegevens geanonimiseerd worden voor geaggregeerde maatschappelijke statistieken (bijv. "aantal geschonken tickets in Oostende").</li>
+              <li><strong>Claim- en Voucherinformatie:</strong> 12 maanden na afloop van het evenement, waarna de gegevens geanonimiseerd worden voor geaggregeerde maatschappelijke statistieken (bijv. &quot;aantal geschonken tickets in Oostende&quot;).</li>
               <li><strong>IP-beveiligingslogs:</strong> Maximaal 90 dagen na de claimtransactie, behalve indien nodig in het kader van een lopend onderzoek naar fraude of misbruik.</li>
               <li><strong>Partnergegevens:</strong> Gedurende de looptijd van het partnerschap plus 5 jaar conform boekhoudkundige en fiscale bewaartermijnen.</li>
             </ul>
@@ -218,7 +218,7 @@ export default function PrivacyPage() {
               </div>
               <div className="legal-right-card">
                 <h4>Recht op Gegevenswissing (Art. 17 AVG)</h4>
-                <p>Je kunt verzoeken om jouw account en gerelateerde persoonsgegevens permanent te laten verwijderen ("recht op vergeten te worden").</p>
+                <p>Je kunt verzoeken om jouw account en gerelateerde persoonsgegevens permanent te laten verwijderen (&quot;recht op vergeten te worden&quot;).</p>
               </div>
               <div className="legal-right-card">
                 <h4>Recht op Beperking (Art. 18 AVG)</h4>

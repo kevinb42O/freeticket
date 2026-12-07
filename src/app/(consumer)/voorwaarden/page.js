@@ -51,12 +51,12 @@ export default function TermsPage() {
           <section id="definities" className="legal-section">
             <h2>1. Definities & Toepassingsgebied</h2>
             <p>
-              In deze Algemene Gebruiksvoorwaarden (hierna: "Voorwaarden") worden de volgende begrippen gehanteerd:
+              In deze Algemene Gebruiksvoorwaarden (hierna: &quot;Voorwaarden&quot;) worden de volgende begrippen gehanteerd:
             </p>
             <ul>
-              <li><strong>FreeTicket Oostende ("Platform"):</strong> Het solidariteits- en participatieplatform toegankelijk via freeticket-oostende.be.</li>
-              <li><strong>Gebruiker ("Consument / Bezoeker"):</strong> Iedere natuurlijke persoon die het platform bezoekt, een account aanmaakt of tickets aanvraagt.</li>
-              <li><strong>Partner ("Provider / Handelaar / Organisator"):</strong> De zelfstandige onderneming, vereniging of evenementenorganisator uit Oostende die kosteloos tickets beschikbaar stelt.</li>
+              <li><strong>FreeTicket Oostende (&quot;Platform&quot;):</strong> Het solidariteits- en participatieplatform toegankelijk via freeticket-oostende.be.</li>
+              <li><strong>Gebruiker (&quot;Consument / Bezoeker&quot;):</strong> Iedere natuurlijke persoon die het platform bezoekt, een account aanmaakt of tickets aanvraagt.</li>
+              <li><strong>Partner (&quot;Provider / Handelaar / Organisator&quot;):</strong> De zelfstandige onderneming, vereniging of evenementenorganisator uit Oostende die kosteloos tickets beschikbaar stelt.</li>
               <li><strong>Ticket / Voucher:</strong> Het digitale toegangsbewijs of de afhaalvoucher waarmee een gebruiker recht krijgt op toegang tot een specifiek evenement of activiteit.</li>
               <li><strong>Solidariteitsverklaring:</strong> De digitale eed op eer waarin de gebruiker bevestigt het ticket zelf te benutten en de waarden van eerlijke verdeling te respecteren.</li>
             </ul>
@@ -171,7 +171,7 @@ export default function TermsPage() {
               Om de kwaliteit en eerlijkheid van het platform te waarborgen, monitort ons moderatieteam de naleving van deze voorwaarden.
             </p>
             <ul>
-              <li>Bij vermoeden van misbruik, het niet-komen opdagen bij herhaling ("no-show") of poging tot omzeiling van de limieten heeft FreeTicket het recht om een account tijdelijk (bijv. 30 dagen) of permanent te schorsen.</li>
+              <li>Bij vermoeden van misbruik, het niet-komen opdagen bij herhaling (&quot;no-show&quot;) of poging tot omzeiling van de limieten heeft FreeTicket het recht om een account tijdelijk (bijv. 30 dagen) of permanent te schorsen.</li>
               <li>Gebruikers en partners kunnen verdachte situaties discreet melden via ons <Link href="/meld-misbruik">Meldpunt Misbruik</Link>.</li>
             </ul>
           </section>
