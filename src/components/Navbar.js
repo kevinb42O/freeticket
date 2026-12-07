@@ -28,6 +28,12 @@ export default function Navbar() {
   const isProviderUser = session?.activeRole === 'provider';
   const isConsumer = session?.activeRole === 'consumer';
 
+  function signOutFromMobileMenu() {
+    signOut();
+    setMobileOpen(false);
+    menuToggle.current?.focus();
+  }
+
   if (isProviderAuth) return null;
 
   return (
@@ -81,7 +87,10 @@ export default function Navbar() {
 
         <div className="navbar-actions">
           {!isProvider && !isAdmin && (isConsumer ? (
-            <Link href="/account/mijn-tickets" className="btn btn-primary btn-sm"><TicketCheck size={16} /> Mijn tickets</Link>
+            <>
+              <button type="button" className="btn btn-quiet btn-sm navbar-signout" onClick={signOut}><LogOut size={16} /> Uitloggen</button>
+              <Link href="/account/mijn-tickets" className="btn btn-primary btn-sm"><TicketCheck size={16} /> Mijn tickets</Link>
+            </>
           ) : (
             <>
               <motion.div whileHover={{ y: -1 }} whileTap={{ scale: 0.96 }}>
@@ -138,7 +147,7 @@ export default function Navbar() {
                   <Link href="/provider/nieuw-ticket" onClick={() => setMobileOpen(false)}>Nieuw ticket</Link>
                 </div>
                 <div className="navbar-mobile-actions">
-                  {isProviderUser && <button type="button" className="navbar-mobile-signout" onClick={() => { signOut(); setMobileOpen(false); }}><LogOut size={17} /> Uitloggen</button>}
+                  {isProviderUser && <button type="button" className="navbar-mobile-signout" onClick={signOutFromMobileMenu}><LogOut size={17} /> Uitloggen</button>}
                 </div>
               </>
             ) : isAdmin ? (
@@ -164,7 +173,10 @@ export default function Navbar() {
                 </div>
                 <div className="navbar-mobile-actions">
                   {isConsumer ? (
-                    <Link href="/account/mijn-tickets" onClick={() => setMobileOpen(false)}>Mijn tickets</Link>
+                    <>
+                      <Link href="/account/mijn-tickets" onClick={() => setMobileOpen(false)}>Mijn tickets</Link>
+                      <button type="button" className="navbar-mobile-signout" onClick={signOutFromMobileMenu}><LogOut size={17} /> Uitloggen</button>
+                    </>
                   ) : (
                     <>
                       <Link href="/inloggen" onClick={() => setMobileOpen(false)}>Inloggen</Link>
