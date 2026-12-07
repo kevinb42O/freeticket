@@ -1,5 +1,6 @@
 const { PrismaClient } = require('@prisma/client');
 const { v4: uuidv4 } = require('uuid');
+const demoProviders = require('./demo-providers');
 
 const prisma = new PrismaClient();
 
@@ -44,86 +45,7 @@ async function main() {
   console.log('  ✅ System config seeded');
 
   // ─── Providers ─────────────────────────────────────
-  const providers = await Promise.all([
-    prisma.provider.create({
-      data: {
-        businessName: 'Slagerij Devos',
-        email: 'info@slagerijdevos.be',
-        phone: '+32 59 70 12 34',
-        address: 'Kapellestraat 42',
-        city: 'Oostende',
-        postalCode: '8400',
-        businessHours: 'Ma-Vr: 8:00-18:00, Za: 8:00-13:00',
-        isVerified: true,
-        logoUrl: '/images/sponsors/slagerij-devos.svg',
-      },
-    }),
-    prisma.provider.create({
-      data: {
-        businessName: 'Bakkerij Peeters',
-        email: 'contact@bakkerijpeeters.be',
-        phone: '+32 59 80 56 78',
-        address: 'Langestraat 15',
-        city: 'Oostende',
-        postalCode: '8400',
-        businessHours: 'Ma-Za: 6:30-18:00, Zo: 7:00-13:00',
-        isVerified: true,
-        logoUrl: '/images/sponsors/bakkerij-peeters.svg',
-      },
-    }),
-    prisma.provider.create({
-      data: {
-        businessName: 'Café De Zeemeermin',
-        email: 'hallo@dezeemeermin.be',
-        phone: '+32 59 51 23 45',
-        address: 'Visserskaai 8',
-        city: 'Oostende',
-        postalCode: '8400',
-        businessHours: 'Ma-Zo: 10:00-23:00',
-        isVerified: true,
-        logoUrl: '/images/sponsors/cafe-zeemeermin.svg',
-      },
-    }),
-    prisma.provider.create({
-      data: {
-        businessName: "Boekhandel 't Schrijverke",
-        email: 'info@schrijverke.be',
-        phone: '+32 59 43 21 09',
-        address: 'Adolf Buylstraat 33',
-        city: 'Oostende',
-        postalCode: '8400',
-        businessHours: 'Ma-Za: 9:30-18:00',
-        isVerified: true,
-        logoUrl: '/images/sponsors/boekhandel-schrijverke.svg',
-      },
-    }),
-    prisma.provider.create({
-      data: {
-        businessName: 'Frituur Chez Marcel',
-        email: 'marcel@chezmarcel.be',
-        phone: '+32 59 70 99 88',
-        address: 'Wapenplein 5',
-        city: 'Oostende',
-        postalCode: '8400',
-        businessHours: 'Di-Zo: 11:30-21:00',
-        isVerified: true,
-        logoUrl: '/images/sponsors/frituur-marcel.svg',
-      },
-    }),
-    prisma.provider.create({
-      data: {
-        businessName: 'Apotheek Zonnebloem',
-        email: 'info@apzonnebloem.be',
-        phone: '+32 59 50 11 22',
-        address: 'Torhoutsesteenweg 112',
-        city: 'Oostende',
-        postalCode: '8400',
-        businessHours: 'Ma-Vr: 9:00-18:30, Za: 9:00-12:30',
-        isVerified: true,
-        logoUrl: '/images/sponsors/apotheek-zonnebloem.svg',
-      },
-    }),
-  ]);
+  const providers = await Promise.all(demoProviders.map((data) => prisma.provider.create({ data })));
   console.log(`  ✅ ${providers.length} providers seeded`);
 
   // ─── Listings ──────────────────────────────────────

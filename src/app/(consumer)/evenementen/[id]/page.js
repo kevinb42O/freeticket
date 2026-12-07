@@ -2,14 +2,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { CalendarDays, Clock3, MapPin, ShieldCheck, Store, TicketCheck } from 'lucide-react';
-import prisma from '@/lib/db';
+import { getEventListing } from '@/lib/eventCatalog';
 import { CATEGORIES, formatDateLong, getOostendeDate, isDemoListing } from '@/lib/utils';
 import { getEventImage } from '@/lib/eventImages';
 import ClaimButton from './ClaimButton';
 
 export async function generateMetadata({ params }) {
   const { id } = await params;
-  const listing = await prisma.listing.findUnique({ where: { id } });
+  const listing = await getEventListing(id);
   if (!listing) return { title: 'Niet gevonden — FreeTicket' };
   return {
     title: `${listing.eventTitle} — FreeTicket Oostende`,
@@ -19,13 +19,7 @@ export async function generateMetadata({ params }) {
 
 export default async function EventDetailPage({ params }) {
   const { id } = await params;
-  const listing = await prisma.listing.findUnique({
-    where: { id },
-    include: {
-      provider: true,
-      tickets: true,
-    },
-  });
+  const listing = await getEventListing(id);
 
   if (!listing || listing.status === 'cancelled') {
     notFound();

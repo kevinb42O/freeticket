@@ -1,6 +1,5 @@
-import prisma from '@/lib/db';
+import { getHomeCatalog } from '@/lib/eventCatalog';
 import { getEventImage } from '@/lib/eventImages';
-import { getOostendeDate } from '@/lib/utils';
 import HomeHero from '@/components/HomeHero';
 import {
   HomeDiscoverSection,
@@ -16,42 +15,8 @@ export const metadata = {
 
 export const dynamic = 'force-dynamic';
 
-async function getHomeData() {
-  const today = getOostendeDate();
-  const listings = await prisma.listing.findMany({
-    where: { status: 'active', eventDate: { gte: today } },
-    include: {
-      provider: true,
-      tickets: { where: { status: 'available' } },
-    },
-    orderBy: { eventDate: 'asc' },
-  });
-
-  const categoryCounts = await prisma.listing.groupBy({
-    by: ['category'],
-    where: { status: 'active', eventDate: { gte: today } },
-  });
-
-  const providerCount = await prisma.provider.count({ where: { isVerified: true, isActive: true } });
-  const totalTickets = listings.reduce((sum, listing) => sum + listing.tickets.length, 0);
-  const totalClaimed = await prisma.claim.count();
-
-  const providers = await prisma.provider.findMany({
-    where: { isVerified: true, isActive: true },
-    select: { businessName: true },
-    take: 8,
-  });
-
-  return {
-    listings,
-    categoryCounts: Object.fromEntries(categoryCounts.map((c) => [c.category, c._count])),
-    stats: { providerCount, totalTickets, totalClaimed },
-    providers,
-  };
-}
-
 export default async function HomePage() {
-  const { listings, categoryCounts, stats, providers } = await getHomeData();
+  const { listings, categoryCounts, stats, providers } = await getHomeCatalog();
 
   return (
     <div className="home-page">

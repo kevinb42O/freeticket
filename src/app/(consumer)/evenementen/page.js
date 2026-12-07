@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { SearchX } from 'lucide-react';
-import prisma from '@/lib/db';
-import { CATEGORIES, getOostendeDate } from '@/lib/utils';
+import { getUpcomingListings } from '@/lib/eventCatalog';
+import { CATEGORIES } from '@/lib/utils';
 import EventFilters from './EventFilters';
 import EventCard from '@/components/EventCard';
 
@@ -13,21 +13,7 @@ export const metadata = {
 export default async function EventsPage({ searchParams }) {
   const params = await searchParams;
   const category = typeof params?.cat === 'string' && Object.hasOwn(CATEGORIES, params.cat) ? params.cat : null;
-  const today = getOostendeDate();
-
-  const where = { status: 'active', eventDate: { gte: today } };
-  if (category) {
-    where.category = category;
-  }
-
-  const listings = await prisma.listing.findMany({
-    where,
-    include: {
-      provider: true,
-      tickets: { where: { status: 'available' } },
-    },
-    orderBy: { eventDate: 'asc' },
-  });
+  const listings = await getUpcomingListings(category ?? undefined);
 
   return (
     <div className="home-page events-page">
